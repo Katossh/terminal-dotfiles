@@ -11,7 +11,7 @@ The local configuration uses **Catppuccin Mocha** colors. The installer also ins
 
 ## Runtime notes
 - Install tmux from your Linux distribution.
-- The config keeps the existing TPM-managed `tmux-copycat`, `tmux-resurrect`, and `tmux-continuum` plugins. Catppuccin is installed separately and is not managed by TPM.
+- The config keeps the existing TPM-managed `tmux-copycat`, `tmux-resurrect`, and `tmux-continuum` plugins. Automatic session restoration on tmux startup is disabled; manual save/restore through tmux-resurrect remains available. Catppuccin is installed separately and is not managed by TPM.
 - The local config resolves the installed Zsh executable and sets the tmux server's global `default-shell` to it, so all new windows and panes use Zsh regardless of the account's login-shell setting. Existing panes keep their current process; run `exec zsh` in an old Bash pane or recreate it.
 - tmux mouse handling is enabled. Scrolling up with the wheel enters copy mode and browses the pane's scrollback; scrolling down returns to live output. The upstream `prefix + m` toggle remains available.
 - Mouse selection and wheel input inside tmux panes are handled by tmux rather than Kitty. Keyboard-driven tmux copy mode uses Vim-style keys: press `v` to start a selection, move to its end, then press `Ctrl+Shift+C` to copy and leave copy mode. The existing `y` binding remains available. Kitty maps this shortcut to `copy_or_noop`: it copies a Kitty text selection when one exists, but passes the key through when it does not, allowing tmux to handle its own selection.
