@@ -76,6 +76,19 @@ Each interactive shell first reserves exactly one final prompt emoji synchronous
 | \`DOTS_FAILURE_ANIMATION\` | \`1\` | Set to \`0\` to disable animation while keeping the plain failure notice. |
 | \`NO_COLOR\` | unset | Disables ANSI colours and animated gradient output. |
 
+## DeepCool AK620 Digital display
+
+The workstation's Home Manager configuration exposes the DeepCool Digital display daemon as the `deepcool-digital-linux.service` systemd **user** unit. The Zsh helper controls that unit without `sudo`:
+
+~~~sh
+temp on       # start live temperature updates
+temp off      # stop the display daemon
+temp status   # inspect the user service
+temp restart  # restart the daemon
+~~~
+
+`temp off` stops the updater. Depending on the controller's shutdown behaviour, the LCD may retain its last reading rather than clearing to black.
+
 ## Command-not-found suggestions
 
 The command-name candidate cache is built once and reused. It is invalidated when PATH changes or the number of registered shell functions changes. This avoids re-enumerating PATH and Zsh's large function table for every typo.

@@ -49,6 +49,7 @@ jobs:
           zsh -n dots/zshenv
           for script in \
             config/terminal/zsh/.zshrc \
+            config/terminal/zsh/aliases.zsh \
             config/terminal/zsh/command-state.zsh \
             config/terminal/zsh/command-suggestions.zsh \
             config/terminal/zsh/diagnostics.zsh \
@@ -59,6 +60,7 @@ jobs:
             config/terminal/zsh/prompt.zsh \
             themes/adapters/fzf.zsh \
             tests/test-command-state.zsh \
+            tests/test-temp-command.zsh \
             tests/test-command-suggestions.zsh \
             tests/test-diagnostics.zsh \
             tests/test-failure-classifier.zsh \
@@ -74,6 +76,7 @@ jobs:
           export PATH="$PWD/rust/dots-suggest/target/debug:$PATH"
           for test in \
             tests/test-command-state.zsh \
+            tests/test-temp-command.zsh \
             tests/test-command-suggestions.zsh \
             tests/test-diagnostics.zsh \
             tests/test-failure-classifier.zsh \

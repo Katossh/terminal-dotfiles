@@ -5,7 +5,7 @@ The entry point is `dots/zshenv`. It sets XDG paths and `ZDOTDIR=$XDG_CONFIG_HOM
 
 ## Files
 - `.zshrc` — interactive shell setup, history, options, Oh My Zsh plugins, completion extensions, failure diagnostics, Starship, and optional automatic tmux startup.
-- `aliases.zsh` — command aliases and the FZF/Neovim file preview helper.
+- `aliases.zsh` — command aliases, the DeepCool AK620 Digital service helper, and the FZF/Neovim file preview helper.
 - `completion.zsh` — completion matching rules and cache settings; Oh My Zsh runs `compinit` once using an XDG cache file.
 - `command-state.zsh` — keeps the most recently completed command and exit status in shell memory.
 - `failure-classifier.zsh`, `failure-messages.zsh`, `failure-animation.zsh`, and `handlers.zsh` — classify failures, render one ordinary failure template or optional Legendary/Mythic rarity banners, and drive gradients asynchronously through ZLE without blocking input.

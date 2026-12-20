@@ -37,6 +37,48 @@ if [[ "$OSTYPE" == linux* ]]; then
   alias myip='ip -brief address'
 fi
 
+# Control the DeepCool AK620 Digital display daemon managed by Home Manager.
+# This is a systemd user unit; it does not require sudo.
+temp() {
+  local unit="deepcool-digital-linux.service"
+
+  if (( $# == 0 )) || [[ "$1" == -h || "$1" == --help || "$1" == help ]]; then
+    print -- "Usage: temp {on|off|status|restart}"
+    return 0
+  fi
+
+  if (( $# != 1 )); then
+    print -u2 -- "temp: expected exactly one action"
+    print -u2 -- "Usage: temp {on|off|status|restart}"
+    return 2
+  fi
+
+  if ! command -v systemctl >/dev/null 2>&1; then
+    print -u2 -- "temp: systemctl is unavailable; this command requires Linux with systemd."
+    return 127
+  fi
+
+  case "$1" in
+    on)
+      systemctl --user start "$unit"
+      ;;
+    off)
+      systemctl --user stop "$unit"
+      ;;
+    status)
+      systemctl --user --no-pager status "$unit"
+      ;;
+    restart)
+      systemctl --user restart "$unit"
+      ;;
+    *)
+      print -u2 -- "temp: unknown action '$1'"
+      print -u2 -- "Usage: temp {on|off|status|restart}"
+      return 2
+      ;;
+  esac
+}
+
 preview() {
   while true; do
     local file
